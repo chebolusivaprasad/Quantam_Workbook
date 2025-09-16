@@ -1,0 +1,321 @@
+{
+  "single_qubit": {
+    "X": {
+      "name": "Pauli-X Gate (NOT Gate)",
+      "description": "Flips |0\u27e9 to |1\u27e9 and vice versa. The quantum equivalent of classical NOT gate.",
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "qiskit_code": "qc.x(0)  # Apply X gate to qubit 0",
+      "bloch_effect": "180\u00b0 rotation around X-axis",
+      "usage": "State flipping, bit manipulation"
+    },
+    "Y": {
+      "name": "Pauli-Y Gate",
+      "description": "Combines bit flip with phase flip. Rotates around Y-axis.",
+      "matrix": [
+        [
+          0,
+          "-i"
+        ],
+        [
+          "i",
+          0
+        ]
+      ],
+      "qiskit_code": "qc.y(0)  # Apply Y gate to qubit 0",
+      "bloch_effect": "180\u00b0 rotation around Y-axis",
+      "usage": "Combined state and phase manipulation"
+    },
+    "Z": {
+      "name": "Pauli-Z Gate (Phase Flip)",
+      "description": "Applies phase flip to |1\u27e9 state: |0\u27e9 \u2192 |0\u27e9, |1\u27e9 \u2192 -|1\u27e9",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "qiskit_code": "qc.z(0)  # Apply Z gate to qubit 0",
+      "bloch_effect": "180\u00b0 rotation around Z-axis",
+      "usage": "Phase manipulation, interference control"
+    },
+    "H": {
+      "name": "Hadamard Gate",
+      "description": "Creates superposition: |0\u27e9 \u2192 (|0\u27e9 + |1\u27e9)/\u221a2, |1\u27e9 \u2192 (|0\u27e9 - |1\u27e9)/\u221a2",
+      "matrix": [
+        [
+          "1/\u221a2",
+          "1/\u221a2"
+        ],
+        [
+          "1/\u221a2",
+          "-1/\u221a2"
+        ]
+      ],
+      "qiskit_code": "qc.h(0)  # Apply Hadamard gate to qubit 0",
+      "bloch_effect": "45\u00b0 rotation creating superposition",
+      "usage": "Superposition creation, basis transformation"
+    },
+    "RX": {
+      "name": "Rotation-X Gate",
+      "description": "Rotates qubit around X-axis by angle \u03b8",
+      "matrix": [
+        [
+          "cos(\u03b8/2)",
+          "-i*sin(\u03b8/2)"
+        ],
+        [
+          "-i*sin(\u03b8/2)",
+          "cos(\u03b8/2)"
+        ]
+      ],
+      "qiskit_code": "qc.rx(theta, 0)  # Rotate around X-axis by theta",
+      "bloch_effect": "\u03b8 rotation around X-axis",
+      "usage": "Precise state rotation, continuous control"
+    },
+    "RY": {
+      "name": "Rotation-Y Gate",
+      "description": "Rotates qubit around Y-axis by angle \u03b8",
+      "matrix": [
+        [
+          "cos(\u03b8/2)",
+          "-sin(\u03b8/2)"
+        ],
+        [
+          "sin(\u03b8/2)",
+          "cos(\u03b8/2)"
+        ]
+      ],
+      "qiskit_code": "qc.ry(theta, 0)  # Rotate around Y-axis by theta",
+      "bloch_effect": "\u03b8 rotation around Y-axis",
+      "usage": "Smooth state transitions, amplitude control"
+    },
+    "RZ": {
+      "name": "Rotation-Z Gate",
+      "description": "Rotates qubit around Z-axis by angle \u03b8 (phase rotation)",
+      "matrix": [
+        [
+          "e^(-i\u03b8/2)",
+          0
+        ],
+        [
+          0,
+          "e^(i\u03b8/2)"
+        ]
+      ],
+      "qiskit_code": "qc.rz(theta, 0)  # Rotate around Z-axis by theta",
+      "bloch_effect": "\u03b8 rotation around Z-axis",
+      "usage": "Phase shifts, frequency control"
+    },
+    "S": {
+      "name": "S Gate (Phase Gate)",
+      "description": "Applies \u03c0/2 phase shift: |0\u27e9 \u2192 |0\u27e9, |1\u27e9 \u2192 i|1\u27e9",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          "i"
+        ]
+      ],
+      "qiskit_code": "qc.s(0)  # Apply S gate to qubit 0",
+      "bloch_effect": "\u03c0/2 phase shift",
+      "usage": "Phase accumulation, quantum fourier transform"
+    },
+    "T": {
+      "name": "T Gate",
+      "description": "Applies \u03c0/4 phase shift: |0\u27e9 \u2192 |0\u27e9, |1\u27e9 \u2192 e^(i\u03c0/4)|1\u27e9",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          "e^(i\u03c0/4)"
+        ]
+      ],
+      "qiskit_code": "qc.t(0)  # Apply T gate to qubit 0",
+      "bloch_effect": "\u03c0/4 phase shift",
+      "usage": "Fine phase control, fault-tolerant computing"
+    }
+  },
+  "multi_qubit": {
+    "CNOT": {
+      "name": "Controlled-NOT Gate (CNOT)",
+      "description": "Flips target qubit if control qubit is |1\u27e9. Creates entanglement.",
+      "qubits": 2,
+      "matrix_size": "4x4",
+      "qiskit_code": "qc.cx(0, 1)  # Control: qubit 0, Target: qubit 1",
+      "truth_table": [
+        [
+          "00",
+          "00"
+        ],
+        [
+          "01",
+          "01"
+        ],
+        [
+          "10",
+          "11"
+        ],
+        [
+          "11",
+          "10"
+        ]
+      ],
+      "usage": "Entanglement creation, conditional operations"
+    },
+    "CZ": {
+      "name": "Controlled-Z Gate",
+      "description": "Applies Z gate to target if control is |1\u27e9",
+      "qubits": 2,
+      "matrix_size": "4x4",
+      "qiskit_code": "qc.cz(0, 1)  # Control: qubit 0, Target: qubit 1",
+      "truth_table": [
+        [
+          "00",
+          "00"
+        ],
+        [
+          "01",
+          "01"
+        ],
+        [
+          "10",
+          "10"
+        ],
+        [
+          "11",
+          "-11"
+        ]
+      ],
+      "usage": "Controlled phase operations"
+    },
+    "SWAP": {
+      "name": "SWAP Gate",
+      "description": "Exchanges states of two qubits",
+      "qubits": 2,
+      "matrix_size": "4x4",
+      "qiskit_code": "qc.swap(0, 1)  # Swap qubits 0 and 1",
+      "truth_table": [
+        [
+          "00",
+          "00"
+        ],
+        [
+          "01",
+          "10"
+        ],
+        [
+          "10",
+          "01"
+        ],
+        [
+          "11",
+          "11"
+        ]
+      ],
+      "usage": "Qubit routing, state exchange"
+    },
+    "CCNOT": {
+      "name": "Toffoli Gate (CCNOT)",
+      "description": "Flips target if both control qubits are |1\u27e9",
+      "qubits": 3,
+      "matrix_size": "8x8",
+      "qiskit_code": "qc.ccx(0, 1, 2)  # Controls: 0,1, Target: 2",
+      "truth_table": [
+        [
+          "000",
+          "000"
+        ],
+        [
+          "001",
+          "001"
+        ],
+        [
+          "010",
+          "010"
+        ],
+        [
+          "011",
+          "011"
+        ],
+        [
+          "100",
+          "100"
+        ],
+        [
+          "101",
+          "101"
+        ],
+        [
+          "110",
+          "111"
+        ],
+        [
+          "111",
+          "110"
+        ]
+      ],
+      "usage": "Universal classical computation, error correction"
+    },
+    "CSWAP": {
+      "name": "Fredkin Gate (CSWAP)",
+      "description": "Swaps two qubits if control qubit is |1\u27e9",
+      "qubits": 3,
+      "matrix_size": "8x8",
+      "qiskit_code": "qc.cswap(0, 1, 2)  # Control: 0, Swap: 1,2",
+      "truth_table": [
+        [
+          "000",
+          "000"
+        ],
+        [
+          "001",
+          "001"
+        ],
+        [
+          "010",
+          "010"
+        ],
+        [
+          "011",
+          "011"
+        ],
+        [
+          "100",
+          "100"
+        ],
+        [
+          "101",
+          "110"
+        ],
+        [
+          "110",
+          "101"
+        ],
+        [
+          "111",
+          "111"
+        ]
+      ],
+      "usage": "Conditional swapping, quantum comparison"
+    }
+  }
+}

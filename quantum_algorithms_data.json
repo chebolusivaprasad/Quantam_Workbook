@@ -1,0 +1,87 @@
+{
+  "Deutsch-Jozsa": {
+    "description": "Determines if a function is constant or balanced with exponential speedup",
+    "classical_complexity": "O(2^(n-1) + 1)",
+    "quantum_complexity": "O(1)",
+    "speedup": "Exponential",
+    "applications": [
+      "Function analysis",
+      "Oracle problems",
+      "Educational demonstration"
+    ],
+    "year_discovered": 1992,
+    "inventors": [
+      "David Deutsch",
+      "Richard Jozsa"
+    ],
+    "key_concepts": [
+      "Superposition",
+      "Interference",
+      "Oracle queries"
+    ],
+    "qiskit_example": "\n# Deutsch-Jozsa Algorithm Example\nfrom qiskit import QuantumCircuit\ndef deutsch_jozsa(n=2, f_constant=True):\n    qc = QuantumCircuit(n+1, n)\n    # Initialize ancilla in |1>\n    qc.x(n)\n    # Apply Hadamards to all qubits\n    qc.h(range(n+1))\n    # Oracle (constant does nothing, balanced flips based on input)\n    if not f_constant:\n        qc.cx(0, n)  # Example: f(x) = x_0\n    # Final Hadamards on input qubits\n    qc.h(range(n))\n    # Measure\n    qc.measure(range(n), range(n))\n    return qc\n        "
+  },
+  "Simon": {
+    "description": "Finds hidden period in function with exponential quantum advantage",
+    "classical_complexity": "O(2^(n/2))",
+    "quantum_complexity": "O(n)",
+    "speedup": "Exponential",
+    "applications": [
+      "Cryptanalysis",
+      "Period finding",
+      "Precursor to Shor's"
+    ],
+    "year_discovered": 1994,
+    "inventors": [
+      "Daniel Simon"
+    ],
+    "key_concepts": [
+      "Period finding",
+      "Linear algebra over GF(2)",
+      "Hidden subgroup"
+    ],
+    "qiskit_example": "\n# Simon's Algorithm Example\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister\ndef simons_algorithm(n=2):\n    x = QuantumRegister(n, 'x')\n    y = QuantumRegister(n, 'y') \n    c = ClassicalRegister(n, 'c')\n    qc = QuantumCircuit(x, y, c)\n    # Superposition on input\n    qc.h(x)\n    # Oracle (example with s = \"11\")\n    for i in range(n):\n        qc.cx(x[i], y[i])  # Copy x to y\n    qc.cx(x[0], y[0])  # If x[0]=1, flip y by s\n    qc.cx(x[0], y[1])\n    # Extract linear equations\n    qc.h(x)\n    qc.measure(x, c)\n    return qc\n        "
+  },
+  "Grover": {
+    "description": "Searches unsorted database with quadratic speedup",
+    "classical_complexity": "O(N)",
+    "quantum_complexity": "O(\u221aN)",
+    "speedup": "Quadratic",
+    "applications": [
+      "Database search",
+      "Optimization",
+      "Machine learning"
+    ],
+    "year_discovered": 1996,
+    "inventors": [
+      "Lov Grover"
+    ],
+    "key_concepts": [
+      "Amplitude amplification",
+      "Oracle",
+      "Diffusion operator"
+    ],
+    "qiskit_example": "\n# Grover's Algorithm Example (2 qubits, mark |10>)\nfrom qiskit import QuantumCircuit\ndef grovers_algorithm():\n    qc = QuantumCircuit(2, 2)\n    # Equal superposition\n    qc.h([0, 1])\n    # Oracle for |10>\n    qc.x(1)\n    qc.h(1); qc.cz(0, 1); qc.h(1)\n    qc.x(1)\n    # Diffusion operator\n    qc.h([0, 1])\n    qc.x([0, 1])\n    qc.h(1); qc.cx(0, 1); qc.h(1)\n    qc.x([0, 1])\n    qc.h([0, 1])\n    qc.measure([0, 1], [0, 1])\n    return qc\n        "
+  },
+  "Shor": {
+    "description": "Factors large integers in polynomial time, threatening RSA",
+    "classical_complexity": "Sub-exponential (hard)",
+    "quantum_complexity": "O((log N)^3)",
+    "speedup": "Exponential",
+    "applications": [
+      "Cryptanalysis",
+      "Integer factorization",
+      "RSA breaking"
+    ],
+    "year_discovered": 1994,
+    "inventors": [
+      "Peter Shor"
+    ],
+    "key_concepts": [
+      "Quantum Fourier Transform",
+      "Period finding",
+      "Modular arithmetic"
+    ],
+    "qiskit_example": "\n# Shor's Algorithm (Simplified - Period Finding Core)\nfrom qiskit import QuantumCircuit\ndef shors_period_finding(N, a):\n    # This is a simplified conceptual example\n    # Real implementation requires QFT and modular exponentiation\n    n_qubits = N.bit_length()\n    qc = QuantumCircuit(2 * n_qubits)\n\n    # Create superposition in first register\n    qc.h(range(n_qubits))\n\n    # Modular exponentiation (oracle)\n    # qc.append(modular_exp_gate(a, N), range(2 * n_qubits))\n\n    # Quantum Fourier Transform\n    # qc.append(QFT(n_qubits), range(n_qubits))\n\n    qc.measure_all()\n    return qc\n        "
+  }
+}
